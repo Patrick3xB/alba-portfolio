@@ -1,7 +1,6 @@
-const config = {
-  plugins: {
-    "@tailwindcss/postcss": {},
-  },
-};
+import { defineConfig } from "astro/config";
+import tailwind from "@astrojs/tailwind";
 
-export default config;
+export default defineConfig({
+  integrations: [tailwind()],
+});
