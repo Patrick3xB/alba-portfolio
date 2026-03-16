@@ -1,0 +1,78 @@
+---
+---
+
+<nav class="navbar">
+
+  <div class="nav-left">
+    <img src="/assets/logo/logo.svg" alt="Somada Fotografía" class="nav-logo" />
+    <span class="nav-sub">fotografía</span>
+  </div>
+
+  <div class="nav-right">
+    <a href="/trabajos/fashion">Fashion</a>
+    <span class="divider"></span>
+    <a href="/trabajos/beauty">Beauty</a>
+    <span class="divider"></span>
+    <a href="/trabajos/brand">Brand</a>
+    <span class="divider"></span>
+    <a href="/trabajos/portrait">Portrait</a>
+  </div>
+
+</nav>
+
+<style>
+
+.navbar {
+  position: absolute;
+  top: clamp(30px,4vh,60px);
+  left: clamp(20px,6vw,120px);
+  right: clamp(20px,6vw,120px);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  z-index: 5;
+}
+
+.nav-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-logo {
+  width: clamp(110px,9vw,160px);
+}
+
+.nav-sub {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #6d5a48;
+  margin-top: -6px;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.nav-right a {
+  font-size: clamp(11px,0.8vw,14px);
+  letter-spacing: 2px;
+  text-decoration: none;
+  color: #4a3b2c;
+  transition: opacity .3s;
+}
+
+.nav-right a:hover {
+  opacity: .6;
+}
+
+.divider {
+  width: 1px;
+  height: 14px;
+  background: #c9b8a3;
+}
+
+</style>
