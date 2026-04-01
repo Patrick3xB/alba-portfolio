@@ -1,6 +1,5 @@
 ---
 import Navbar from "./Navbar.astro"
-import HeroGrid from "./HeroGrid.astro"
 ---
 
 <section class="hero">
@@ -9,8 +8,14 @@ import HeroGrid from "./HeroGrid.astro"
 
   <Navbar />
 
-  <div class="hero-center">
-    <HeroGrid />
+  <div class="hero-content">
+
+    <div class="hero-grid">
+      <img src="/images/beauty/cover.jpg" alt="Beauty" />
+      <img src="/images/fashion/cover.jpg" alt="Fashion" />
+      <img src="/images/brand/cover.jpg" alt="Brand" />
+    </div>
+
   </div>
 
 </section>
@@ -21,59 +26,56 @@ import HeroGrid from "./HeroGrid.astro"
   position: relative;
   min-height: 100vh;
 
-  background-image: url("/images/hero/hero.jpg");
+  background-image: url("/images/hero/hero.mp4");
   background-size: cover;
   background-position: center;
 
-  padding-top: clamp(120px,14vh,220px);
+  /* 🔥 ALTURA REAL DEL NAVBAR */
+  padding-top: clamp(220px, 26vh, 320px);
 }
 
-/* overlay suave para que el fondo respire */
-
+/* overlay suave */
 .hero-overlay {
   position: absolute;
   inset: 0;
   background: rgba(245,239,230,0.32);
-  z-index: 1;
+  z-index: 0;  
 }
 
-.hero-center {
+.hero-content {
   position: relative;
   z-index: 3;
   display: flex;
-  justify-content: center;
+  justify-content: center;  
 }
 
-/* background fix mobile */
+/* GRID estilo WIX */
 
-@media (max-width:700px){
+.hero-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
 
-.hero{
-  background-position:center top;
+  width: min(1400px, 92vw);
 }
 
+.hero-grid img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
 }
 
-/* background fix ultrawide */
+/* 📱 RESPONSIVE */
 
-@media (min-width:1800px){
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
 
-.hero{
-  background-position:center 20%;
-}
-
+  .hero {
+    padding-top: 260px;
+  }
 }
 
 </style>
-
-<script client:load>
-import { gsap } from "gsap";
-
-gsap.from(".hero-grid a", {
-  opacity: 0,
-  y: 40,
-  stagger: 0.2,
-  duration: 1.2,
-  ease: "power3.out"
-});
-</script>
